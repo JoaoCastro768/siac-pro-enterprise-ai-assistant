@@ -1,0 +1,25 @@
+{
+  "name": "enterprise-ai-assistant-pro",
+  "version": "3.0.0",
+  "description": "SIAC Pro - plataforma corporativa com IA, RBAC, aprovações, automação, SLA, governança e auditoria.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test/test.js",
+    "seed": "node scripts/seed.js",
+    "check": "for f in server.js src/*.js public/app.js test/test.js; do node -c $f || exit 1; done && npm test"
+  },
+  "keywords": [
+    "enterprise",
+    "ai",
+    "chatgpt",
+    "hr",
+    "automation",
+    "nodejs",
+    "dashboard",
+    "rbac"
+  ],
+  "author": "João Castro",
+  "license": "MIT"
+}

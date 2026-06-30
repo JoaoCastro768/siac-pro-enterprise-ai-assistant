@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIAC Pro | Assistência Corporativa com IA</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SIAC Pro</p>
+        <h1>Central corporativa com IA, acessos e automação</h1>
+        <p class="muted">Um painel completo para funcionários, gestores e administradores: chamados, tarefas, base de conhecimento, treinamentos e assistente inteligente.</p>
+      </div>
+      <div class="login-card" id="login-card">
+        <h2>Entrar</h2>
+        <p class="small">Demonstração: <b>admin</b> / <b>Admin@1234!</b></p>
+        <form id="login-form">
+          <label>Usuário ou e-mail<input id="login-username" value="admin" required /></label>
+          <label>Senha<input id="login-password" type="password" value="Admin@1234!" required /></label>
+          <button type="submit">Acessar plataforma</button>
+          <p class="error" id="login-error"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <aside class="sidebar">
+        <div class="brand">SIAC<span>Pro</span></div>
+        <nav>
+          <button class="nav active" data-view="dashboard">Dashboard</button>
+          <button class="nav" data-view="users">Funcionários</button>
+          <button class="nav" data-view="tickets">Chamados</button>
+          <button class="nav" data-view="tasks">Tarefas</button>
+          <button class="nav" data-view="knowledge">Conhecimento</button>
+          <button class="nav" data-view="trainings">Treinamentos</button>
+          <button class="nav" data-view="approvals">Aprovações</button>
+          <button class="nav" data-view="automation">Automação</button>
+          <button class="nav" data-view="ai">Assistente IA</button>
+          <button class="nav" data-view="governance">Governança IA</button>
+          <button class="nav" data-view="audit">Auditoria</button>
+        </nav>
+        <button id="logout" class="ghost">Sair</button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="session-role">Sessão</p>
+            <h2 id="view-title">Dashboard</h2>
+          </div>
+          <div id="me" class="pill">Carregando...</div>
+        </header>
+
+        <div id="alerts"></div>
+
+        <section id="view-dashboard" class="view"></section>
+
+        <section id="view-users" class="view hidden">
+          <div class="grid two">
+            <div class="panel">
+              <h3>Cadastrar funcionário</h3>
+              <form id="user-form" class="stack">
+                <input id="u-name" placeholder="Nome completo" required />
+                <input id="u-email" placeholder="E-mail" type="email" required />
+                <input id="u-username" placeholder="Usuário" required />
+                <input id="u-password" placeholder="Senha inicial" type="password" required />
+                <select id="u-role"><option value="employee">Funcionário</option><option value="manager">Gestor</option><option value="admin">Administrador</option></select>
+                <select id="u-department"></select>
+                <input id="u-title" placeholder="Cargo" />
+                <input id="u-skills" placeholder="Skills separadas por vírgula" />
+                <button>Criar funcionário</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Funcionários visíveis</h3>
+              <div id="users-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-tickets" class="view hidden">
+          <div class="grid two">
+            <div class="panel">
+              <h3>Novo chamado</h3>
+              <form id="ticket-form" class="stack">
+                <input id="t-title" placeholder="Título" required />
+                <textarea id="t-description" placeholder="Descrição e impacto" required></textarea>
+                <select id="t-department"></select>
+                <button>Abrir chamado com classificação automática</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Chamados</h3>
+              <div id="tickets-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-tasks" class="view hidden">
+          <div class="grid two">
+            <div class="panel">
+              <h3>Criar tarefa</h3>
+              <form id="task-form" class="stack">
+                <input id="task-title" placeholder="Título" required />
+                <textarea id="task-description" placeholder="Descrição"></textarea>
+                <select id="task-owner"></select>
+                <input id="task-due" type="date" />
+                <label class="check"><input type="checkbox" id="task-auto" /> Candidata a automação</label>
+                <button>Criar tarefa</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Tarefas</h3>
+              <div id="tasks-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-knowledge" class="view hidden">
+          <div class="grid two">
+            <div class="panel">
+              <h3>Novo artigo interno</h3>
+              <form id="knowledge-form" class="stack">
+                <input id="k-title" placeholder="Título" required />
+                <textarea id="k-content" placeholder="Conteúdo"></textarea>
+                <input id="k-tags" placeholder="Tags: rh, processo, política" />
+                <button>Salvar artigo</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Base de conhecimento</h3>
+              <div id="knowledge-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-trainings" class="view hidden">
+          <div class="panel">
+            <h3>Treinamentos disponíveis</h3>
+            <div id="trainings-list" class="list"></div>
+          </div>
+        </section>
+
+
+        <section id="view-approvals" class="view hidden">
+          <div class="grid two">
+            <div class="panel">
+              <h3>Nova solicitação</h3>
+              <form id="approval-form" class="stack">
+                <select id="ap-type"><option value="access">Acesso</option><option value="expense">Despesa</option><option value="vacation">Férias</option><option value="automation">Automação</option><option value="policy">Política interna</option></select>
+                <input id="ap-title" placeholder="Título" required />
+                <textarea id="ap-description" placeholder="Descrição, impacto e justificativa" required></textarea>
+                <select id="ap-department"></select>
+                <button>Criar solicitação</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Solicitações</h3>
+              <div id="approvals-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-automation" class="view hidden">
+          <div class="grid two">
+            <div class="panel">
+              <h3>Nova oportunidade de automação</h3>
+              <form id="automation-form" class="stack">
+                <input id="auto-title" placeholder="Processo repetitivo" required />
+                <textarea id="auto-description" placeholder="Explique o processo, entradas, saídas e risco" required></textarea>
+                <select id="auto-department"></select>
+                <input id="auto-hours" type="number" step="0.1" placeholder="Horas economizadas por execução" />
+                <input id="auto-runs" type="number" step="1" placeholder="Execuções por mês" />
+                <input id="auto-cost" type="number" step="0.01" placeholder="Custo hora estimado" />
+                <button>Calcular e registrar</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Pipeline de automações</h3>
+              <div id="automation-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-governance" class="view hidden">
+          <div class="grid two">
+            <div class="panel">
+              <h3>Scanner de governança</h3>
+              <form id="governance-scan-form" class="stack">
+                <textarea id="gov-text" placeholder="Cole um prompt ou texto para verificar dados sensíveis"></textarea>
+                <button>Verificar risco</button>
+              </form>
+              <pre id="gov-scan-result"></pre>
+            </div>
+            <div class="panel">
+              <h3>Políticas e eventos</h3>
+              <div id="governance-list" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-ai" class="view hidden">
+          <div class="grid two">
+            <div class="panel chat">
+              <h3>Assistente corporativo</h3>
+              <div id="chat-log" class="chat-log"></div>
+              <form id="ai-form" class="chat-form">
+                <input id="ai-message" placeholder="Ex.: gere um resumo do processo de férias" required />
+                <button>Enviar</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Classificador de chamados</h3>
+              <form id="analyze-form" class="stack">
+                <input id="a-title" placeholder="Título do chamado" />
+                <textarea id="a-description" placeholder="Descrição"></textarea>
+                <button>Analisar com IA local</button>
+              </form>
+              <pre id="analysis-result"></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-audit" class="view hidden">
+          <div class="panel">
+            <h3>Auditoria</h3>
+            <div id="audit-list" class="list"></div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "name": "SIAC Pro",
+    "version": "2.0.0",
+    "createdAt": "2026-06-30T19:26:33.486Z"
+  },
+  "departments": [
+    {
+      "id": 1,
+      "name": "Tecnologia",
+      "description": "Equipe de sistemas, dados e automação",
+      "createdAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 2,
+      "name": "Operações",
+      "description": "Processos internos, suporte e rotina operacional",
+      "createdAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 3,
+      "name": "RH",
+      "description": "Pessoas, treinamento e comunicação interna",
+      "createdAt": "2026-06-30T19:26:33.486Z"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Administrador SIAC",
+      "email": "admin@siac.local",
+      "username": "admin",
+      "passwordHash": "d9b3c6c4fa2791f2ae778de5da093118d68aa75f637faf5791eee8e634d93cc28ac7e4adc5c7dfe198e06456f5d61a60bd0ebd11884fa3aa8442b6b63eb99f1e",
+      "salt": "8b8e922f610557b8c9bda0606c89a11b",
+      "role": "admin",
+      "departmentId": 1,
+      "title": "Administrador da Plataforma",
+      "status": "active",
+      "skills": [
+        "gestão",
+        "segurança",
+        "sistemas"
+      ],
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 2,
+      "name": "Marina Costa",
+      "email": "manager@siac.local",
+      "username": "manager",
+      "passwordHash": "f8d60ce9b8cd628dccab36a2d145c9dfab16757071a1b7341fa673f5dd5a0b84d1a14ba0fb60d41b21ac56cdf27a207a3fa38b73d352333a781d46bd4b056779",
+      "salt": "ce11af59f2884d16a3d843d60b818e45",
+      "role": "manager",
+      "departmentId": 2,
+      "title": "Gerente de Operações",
+      "status": "active",
+      "skills": [
+        "processos",
+        "liderança",
+        "atendimento"
+      ],
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 3,
+      "name": "Lucas Pereira",
+      "email": "employee@siac.local",
+      "username": "employee",
+      "passwordHash": "8c4ea38c92b0d647530555053d156fd6edc58f5373bbfa74be0900c3f4999d0850e543ec0be99b02ca6e8c32ef5cff1582ffbb37959a2225f341204e53381f31",
+      "salt": "e62b1cd6a1056edfc88c22e442de7b07",
+      "role": "employee",
+      "departmentId": 2,
+      "title": "Analista Operacional",
+      "status": "active",
+      "skills": [
+        "relatórios",
+        "suporte",
+        "excel"
+      ],
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 4,
+      "name": "joao castro",
+      "email": "jvpc768@gmail.com",
+      "username": "jvpc768",
+      "passwordHash": "c5c062e72dd08cb8d65ddb3f01e639b405ef8d90e053fe4a27b77568db3287f8903ad5db0b2d0ba1d4a1224e0d3fd7f892dda47168f5e578830e596715700e8e",
+      "salt": "eaa11f93b8f7d8a578845acf201ae944",
+      "role": "employee",
+      "departmentId": 1,
+      "title": "estagiario",
+      "status": "active",
+      "skills": [],
+      "createdAt": "2026-06-30T23:14:54.069Z",
+      "updatedAt": "2026-06-30T23:14:54.069Z"
+    }
+  ],
+  "sessions": [
+    {
+      "tokenHash": "d5c1232bcbca49226044751226537fa4be9704c5d063aacb5d2541728a4d2160",
+      "userId": 1,
+      "createdAt": "2026-06-30T23:13:39.412Z",
+      "expiresAt": "2026-07-01T07:13:39.296Z"
+    }
+  ],
+  "tickets": [
+    {
+      "id": 1,
+      "title": "Padronizar relatório semanal",
+      "description": "Criar um modelo fixo para relatório de resultados e automatizar o resumo executivo.",
+      "category": "Automação",
+      "priority": "high",
+      "status": "open",
+      "departmentId": 2,
+      "createdBy": 3,
+      "assignedTo": 2,
+      "aiSummary": "Demanda com potencial de automação para reduzir tempo de preparação de relatórios.",
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 2,
+      "title": "Dúvidas sobre onboarding",
+      "description": "Funcionários novos estão perguntando repetidamente sobre políticas internas.",
+      "category": "Treinamento",
+      "priority": "medium",
+      "status": "in_progress",
+      "departmentId": 3,
+      "createdBy": 2,
+      "assignedTo": 1,
+      "aiSummary": "Recomenda-se converter perguntas frequentes em base de conhecimento.",
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Mapear perguntas frequentes do RH",
+      "description": "Levantar os 20 temas mais repetidos no suporte interno.",
+      "ownerId": 2,
+      "status": "todo",
+      "dueDate": "2026-07-15",
+      "automationCandidate": true,
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 2,
+      "title": "Criar base inicial de políticas internas",
+      "description": "Transformar documentos repetitivos em respostas pesquisáveis pelo assistente.",
+      "ownerId": 1,
+      "status": "doing",
+      "dueDate": "2026-07-20",
+      "automationCandidate": true,
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": 1,
+      "title": "Política de férias",
+      "content": "Solicitações de férias devem ser abertas com pelo menos 30 dias de antecedência e aprovadas pelo gestor direto.",
+      "tags": [
+        "rh",
+        "férias",
+        "políticas"
+      ],
+      "visibility": "company",
+      "createdBy": 1,
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 2,
+      "title": "Abertura de chamados internos",
+      "content": "Chamados devem conter título claro, descrição objetiva, departamento, prioridade e impacto esperado.",
+      "tags": [
+        "suporte",
+        "processos"
+      ],
+      "visibility": "company",
+      "createdBy": 2,
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    }
+  ],
+  "trainings": [
+    {
+      "id": 1,
+      "title": "Onboarding SIAC",
+      "description": "Treinamento de uso do portal, abertura de chamados e assistente de IA.",
+      "targetRole": "all",
+      "completedBy": [
+        1
+      ],
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 2,
+      "title": "Boas práticas de dados",
+      "description": "Como registrar dados limpos, evitar duplicidade e manter auditoria.",
+      "targetRole": "manager",
+      "completedBy": [],
+      "createdAt": "2026-06-30T19:26:33.486Z",
+      "updatedAt": "2026-06-30T19:26:33.486Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": 1,
+      "actorId": 1,
+      "action": "seed.created",
+      "entity": "system",
+      "entityId": "database",
+      "details": "Banco de dados inicial criado.",
+      "createdAt": "2026-06-30T19:26:33.486Z"
+    },
+    {
+      "id": 2,
+      "actorId": 1,
+      "action": "auth.login",
+      "entity": "user",
+      "entityId": 1,
+      "details": "Sessão criada.",
+      "createdAt": "2026-06-30T23:13:39.641Z"
+    },
+    {
+      "id": 3,
+      "actorId": 1,
+      "action": "auth.login",
+      "entity": "user",
+      "entityId": 1,
+      "details": "Sessão criada.",
+      "createdAt": "2026-06-30T23:13:58.774Z"
+    },
+    {
+      "id": 4,
+      "actorId": 1,
+      "action": "user.create",
+      "entity": "user",
+      "entityId": 4,
+      "details": "Usuário jvpc768@gmail.com criado.",
+      "createdAt": "2026-06-30T23:14:55.209Z"
+    },
+    {
+      "id": 5,
+      "actorId": 1,
+      "action": "approval.approved",
+      "entity": "approval",
+      "entityId": 1,
+      "details": "Automatizar relatório semanal",
+      "createdAt": "2026-06-30T23:15:51.897Z"
+    },
+    {
+      "id": 6,
+      "actorId": 1,
+      "action": "approval.approved",
+      "entity": "approval",
+      "entityId": 1,
+      "details": "Automatizar relatório semanal",
+      "createdAt": "2026-06-30T23:15:59.064Z"
+    },
+    {
+      "id": 7,
+      "actorId": 1,
+      "action": "approval.approved",
+      "entity": "approval",
+      "entityId": 1,
+      "details": "Automatizar relatório semanal",
+      "createdAt": "2026-06-30T23:16:02.026Z"
+    }
+  ],
+  "aiLogs": [
+    {
+      "id": 1,
+      "userId": 1,
+      "message": "ola",
+      "provider": "local-fallback",
+      "contextDocIds": [],
+      "createdAt": "2026-06-30T23:16:43.290Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "message": "estou com problema com os funcionarios",
+      "provider": "local-fallback",
+      "contextDocIds": [
+        1,
+        2
+      ],
+      "createdAt": "2026-06-30T23:16:54.283Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "message": "que dia é hoje",
+      "provider": "local-fallback",
+      "contextDocIds": [
+        1
+      ],
+      "createdAt": "2026-06-30T23:17:13.031Z"
+    }
+  ],
+  "aiGovernanceEvents": [],
+  "approvals": [
+    {
+      "id": 1,
+      "type": "automation",
+      "title": "Automatizar relatório semanal",
+      "description": "Aprovação para transformar o processo manual de relatório em fluxo automatizado.",
+      "requesterId": 3,
+      "approverId": 2,
+      "departmentId": 2,
+      "status": "approved",
+      "decisionNote": "",
+      "createdAt": "2026-06-30T23:13:39.412Z",
+      "updatedAt": "2026-06-30T23:16:01.285Z",
+      "decidedBy": 1,
+      "decidedAt": "2026-06-30T23:16:01.285Z"
+    }
+  ],
+  "automationOpportunities": [
+    {
+      "id": 1,
+      "title": "Resumo executivo de relatórios semanais",
+      "description": "Automatizar leitura de planilhas e geração de resumo executivo.",
+      "sourceType": "ticket",
+      "sourceId": 1,
+      "ownerId": 2,
+      "departmentId": 2,
+      "hoursSavedPerRun": 2,
+      "runsPerMonth": 4,
+      "hourlyCost": 80,
+      "monthlySavings": 640,
+      "riskLevel": "medium",
+      "status": "discovery",
+      "createdAt": "2026-06-30T23:13:39.412Z",
+      "updatedAt": "2026-06-30T23:13:39.412Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 2,
+      "title": "Aprovação pendente",
+      "message": "Existe uma solicitação de automação aguardando decisão.",
+      "read": false,
+      "createdAt": "2026-06-30T23:13:39.412Z"
+    },
+    {
+      "id": 2,
+      "userId": 3,
+      "title": "Solicitação aprovada",
+      "message": "Automatizar relatório semanal",
+      "read": false,
+      "createdAt": "2026-06-30T23:15:51.242Z"
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "title": "Solicitação aprovada",
+      "message": "Automatizar relatório semanal",
+      "read": false,
+      "createdAt": "2026-06-30T23:15:58.564Z"
+    },
+    {
+      "id": 4,
+      "userId": 3,
+      "title": "Solicitação aprovada",
+      "message": "Automatizar relatório semanal",
+      "read": false,
+      "createdAt": "2026-06-30T23:16:01.285Z"
+    }
+  ],
+  "aiPolicies": [
+    {
+      "id": 1,
+      "name": "Não enviar dados sensíveis",
+      "description": "Evite incluir CPF, cartão, senha, dados médicos ou informações confidenciais em prompts.",
+      "severity": "high",
+      "createdAt": "2026-06-30T23:13:39.412Z"
+    },
+    {
+      "id": 2,
+      "name": "Usar base de conhecimento autorizada",
+      "description": "Respostas corporativas devem priorizar documentos internos aprovados e registrar fontes.",
+      "severity": "medium",
+      "createdAt": "2026-06-30T23:13:39.412Z"
+    },
+    {
+      "id": 3,
+      "name": "Humano aprova decisões críticas",
+      "description": "A IA não deve aprovar demissões, promoções, crédito, sanções ou decisões de alto impacto sem revisão humana.",
+      "severity": "high",
+      "createdAt": "2026-06-30T23:13:39.412Z"
+    }
+  ]
+}
